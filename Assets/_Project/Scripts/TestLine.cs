@@ -10,8 +10,7 @@ public class TestLine : MonoBehaviour
 
     private void Start()
     {
-        //DrawCircleLogic(new Vector3(10, 0, 0), 10, NewRender());
-
+        DrawCircleLogic(new Vector3(10, 0, 0), 10, NewRender());
         StartCoroutine(DrawMouseLocus());
     }
 
@@ -38,11 +37,7 @@ public class TestLine : MonoBehaviour
         {
             drawMouseLineRenderer = NewRender();
         }
-
-        // if (Input.GetMouseButton(0))
-        // {
-        //     DrawMouseLocusLogic(drawMouseLineRenderer);
-        // }
+        
     }
 
 
