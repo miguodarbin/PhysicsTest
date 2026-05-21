@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    private float speed = 10;
+    private float speed = 50;
 
     private float lifetime = 6;
     private float timer = 0;

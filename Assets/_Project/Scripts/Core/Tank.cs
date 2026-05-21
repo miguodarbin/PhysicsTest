@@ -2,12 +2,14 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Tank : MonoBehaviour
 {
     public Transform emission;
     private Rigidbody rb;
-    private float speed = 10;
+    public float speed = 20;
+    public float rotationSpeed = 2;
 
     private void Awake()
     {
@@ -18,22 +20,42 @@ public class Tank : MonoBehaviour
     private float inputHorizontal;
 
 
-    private void Update()
-    {
-        inputVertical = Input.GetAxis("Vertical");
-        inputHorizontal = Input.GetAxisRaw("Horizontal");
-    }
+    public event UnityAction<float> onMove;
+    public event UnityAction onStop;
 
     private void FixedUpdate()
     {
-        Move();
+        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S))
+        {
+            JudgeInput();
+            rb.velocity = (inputVertical * speed) * transform.forward;
+        }
+
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
+        {
+            JudgeInput();
+            rb.angularVelocity = (inputHorizontal * rotationSpeed) * transform.up;
+            onMove?.Invoke(inputHorizontal);
+        }
     }
 
-
-    private void Move()
+    private void Update()
     {
-        rb.AddRelativeForce(speed * inputVertical * Vector3.forward, ForceMode.Acceleration);
-        rb.AddRelativeTorque(speed * inputHorizontal * Vector3.up, ForceMode.Acceleration);
+        if (Input.GetKeyUp(KeyCode.W) || Input.GetKeyUp(KeyCode.S) || Input.GetKeyUp(KeyCode.A) || Input.GetKeyUp(KeyCode.D))
+        {
+            onStop?.Invoke();
+        }
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            Fire();
+        }
+    }
+
+    private void JudgeInput()
+    {
+        inputVertical = Input.GetAxis("Vertical");
+        inputHorizontal = Input.GetAxisRaw("Horizontal");
     }
 
     private void Fire()
@@ -46,6 +68,6 @@ public class Tank : MonoBehaviour
         GUIStyle style = new GUIStyle();
         style.fontSize = 40;
         GUI.Label(new Rect(10, 10, 100, 100), $"{inputHorizontal}", style);
-        //GUI.Label(new Rect(10, 210, 100, 100), "playerToTargetWorldDirection " + playerToTargetWorldDirection, style);
+        GUI.Label(new Rect(10, 210, 100, 100), $"", style);
     }
 }
