@@ -48,7 +48,7 @@ public class Tank : MonoBehaviour
             onStop?.Invoke();
         }
 
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             Fire();
         }
@@ -84,12 +84,5 @@ public class Tank : MonoBehaviour
     {
         BulletPool.Instance.GetBullet(emission.position, emission.rotation);
     }
-
-    private void OnGUI()
-    {
-        GUIStyle style = new GUIStyle();
-        style.fontSize = 40;
-        GUI.Label(new Rect(10, 10, 100, 100), $"{inputHorizontal}", style);
-        GUI.Label(new Rect(10, 210, 100, 100), $"", style);
-    }
+    
 }
