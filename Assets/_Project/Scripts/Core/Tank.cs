@@ -39,6 +39,8 @@ public class Tank : MonoBehaviour
         }
     }
 
+    Collider[] results = new Collider[10];
+
     private void Update()
     {
         if (Input.GetKeyUp(KeyCode.W) || Input.GetKeyUp(KeyCode.S) || Input.GetKeyUp(KeyCode.A) || Input.GetKeyUp(KeyCode.D))
@@ -49,6 +51,26 @@ public class Tank : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             Fire();
+        }
+
+        if (Input.GetKeyDown(KeyCode.J))
+        {
+            int count = Physics.OverlapBoxNonAlloc(transform.TransformPoint(new Vector3(0, 0, 1)), new Vector3(1, 1, 1), results, Quaternion.identity,
+                1 << LayerMask.NameToLayer("Obstacle"));
+            for (int i = 0; i < count; i++)
+            {
+                Debug.Log(results[i].name);
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.K))
+        {
+            int count = Physics.OverlapSphereNonAlloc(transform.position, 10f, results,
+                1 << LayerMask.NameToLayer("Obstacle"));
+            for (int i = 0; i < count; i++)
+            {
+                Debug.Log(results[i].name);
+            }
         }
     }
 

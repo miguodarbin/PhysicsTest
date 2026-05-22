@@ -6,7 +6,6 @@ using UnityEngine;
 
 public class TankGun : MonoBehaviour
 {
-    private bool isMoving = false;
     public Tank tank;
 
     private void OnEnable()
