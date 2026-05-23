@@ -3,18 +3,54 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Test : MonoBehaviour
+public class PlayerCube2 : MonoBehaviour
 {
-    private void OnCollisionEnter(Collision collision)
+
+    [SerializeField] private float moveSpeed = 10f;
+
+
+    [SerializeField] private float jumpImpulse = 3f;
+
+    private Rigidbody2D _rigidbody;
+    private float _horizontalInput;
+    private bool _jumpRequested;
+
+    private void Awake()
     {
-        Debug.Log("碰到了");
+        _rigidbody = GetComponent<Rigidbody2D>();
     }
-    private void OnCollisionExit(Collision collision)
+
+    private void Update()
     {
-        Debug.Log("离开了");
+        _horizontalInput = Input.GetAxis("Horizontal");
+
+        if (Input.GetButtonDown("Jump"))
+        {
+            _jumpRequested = true;
+        }
     }
-    private void OnCollisionStay(Collision collision)
+
+    private void FixedUpdate()
     {
-        Debug.Log("亲密中");
+        Move();
+        JumpIfRequested();
+    }
+
+    private void Move()
+    {
+        Vector2 velocity = _rigidbody.velocity;
+        velocity.x = _horizontalInput * moveSpeed;
+        _rigidbody.velocity = velocity;
+    }
+
+    private void JumpIfRequested()
+    {
+        if (!_jumpRequested)
+        {
+            return;
+        }
+
+        _jumpRequested = false;
+        _rigidbody.AddForce(Vector2.up * jumpImpulse, ForceMode2D.Impulse);
     }
 }
